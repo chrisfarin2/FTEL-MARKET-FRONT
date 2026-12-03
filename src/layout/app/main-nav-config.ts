@@ -1,5 +1,5 @@
 import { linkOptions } from '@tanstack/react-router';
-import { Gamepad2, House, type LucideIcon } from 'lucide-react';
+import { Gamepad2, Gauge, House, type LucideIcon } from 'lucide-react';
 
 /**
  * Menu principal. Il s'etoffera au fil des TD : ajouter une entree ici suffit,
@@ -17,6 +17,11 @@ export const MAIN_NAV_LINKS = linkOptions([
     labelTranslationKey: 'layout:nav.catalog',
     icon: Gamepad2,
     to: '/produits',
+  },
+  {
+    labelTranslationKey: 'layout:nav.highVolumeCatalog',
+    icon: Gauge,
+    to: '/catalogue',
   },
 ]);
 

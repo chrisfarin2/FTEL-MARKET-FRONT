@@ -1,0 +1,59 @@
+{
+  "title": "Catalogue haute volumétrie",
+  "mockNotice": "La route n'existe pas encore : ces données d'exemple sont filtrées dans le navigateur.",
+  "filters": {
+    "search": "Rechercher dans le nom ou la description",
+    "category": "Plateforme",
+    "allCategories": "Toutes les plateformes",
+    "seller": "Vendeur (n°)",
+    "sellerPlaceholder": "Tous",
+    "minPrice": "Prix min.",
+    "maxPrice": "Prix max.",
+    "minRating": "Note minimale",
+    "anyRating": "Toutes les notes",
+    "ratingAtLeast": "{{rating}} ★ et plus",
+    "inStockOnly": "En stock uniquement",
+    "reset": "Réinitialiser"
+  },
+  "columns": {
+    "name": "Jeu",
+    "category": "Plateforme",
+    "seller": "Vendeur",
+    "price": "Prix",
+    "stock": "Stock",
+    "rating": "Note",
+    "reviewCount": "Avis",
+    "quantitySold": "Vendus",
+    "createdAt": "Ajouté le"
+  },
+  "sort": {
+    "label": "Trier par {{column}}"
+  },
+  "row": {
+    "filterBySeller": "Filtrer sur le vendeur {{name}}",
+    "noSeller": "—",
+    "noRating": "—"
+  },
+  "metrics": {
+    "title": "Mesures de la requête",
+    "elapsed": "Temps",
+    "elapsedUnit": "ms",
+    "sqlQueryCount": "Requêtes SQL",
+    "sqlQueryCountTarget": "objectif : 2 max.",
+    "rowsFetched": "Lignes rapatriées",
+    "rowsFetchedTarget": "objectif : une page",
+    "trackedEntities": "Entités suivies",
+    "trackedEntitiesTarget": "objectif : 0",
+    "allocated": "Mémoire",
+    "allocatedUnit": "Mo"
+  },
+  "empty": "Aucun jeu ne correspond à ces filtres.",
+  "pagination": {
+    "previous": "Précédent",
+    "next": "Suivant",
+    "page": "Page {{page}} sur {{total}}",
+    "pageSize": "Par page",
+    "count_one": "{{formatted}} jeu",
+    "count_other": "{{formatted}} jeux"
+  }
+}

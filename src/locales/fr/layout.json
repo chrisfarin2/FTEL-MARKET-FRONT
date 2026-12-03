@@ -1,6 +1,7 @@
 {
   "nav": {
     "home": "Accueil",
-    "catalog": "Catalogue"
+    "catalog": "Catalogue",
+    "highVolumeCatalog": "Haute volumétrie"
   }
 }

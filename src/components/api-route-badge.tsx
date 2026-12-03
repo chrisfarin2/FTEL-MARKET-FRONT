@@ -80,6 +80,39 @@ export const ApiRouteBadge = ({
               {errorText ?? t('product:apiContract.noError')}
             </dd>
           </div>
+          {route.queryParams !== undefined && (
+            <div className="flex min-w-0 flex-col gap-1">
+              <dt className="font-medium">
+                {t('product:apiContract.queryParams')}
+              </dt>
+              <dd className="max-h-48 overflow-auto">
+                <table className="w-full text-xs">
+                  <thead>
+                    <tr className="border-b text-left text-muted-foreground">
+                      <th className="py-1 pr-3 font-medium">
+                        {t('product:apiContract.queryParamName')}
+                      </th>
+                      <th className="py-1 pr-3 font-medium">
+                        {t('product:apiContract.constraintType')}
+                      </th>
+                      <th className="py-1 font-medium">
+                        {t('product:apiContract.queryParamDescription')}
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {route.queryParams.map((param) => (
+                      <tr key={param.name} className="border-b last:border-0">
+                        <td className="py-1 pr-3 font-mono">{param.name}</td>
+                        <td className="py-1 pr-3 font-mono">{param.type}</td>
+                        <td className="py-1">{param.description}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </dd>
+            </div>
+          )}
           {route.requestBody !== undefined && (
             <div className="flex min-w-0 flex-col gap-1">
               <dt className="font-medium">

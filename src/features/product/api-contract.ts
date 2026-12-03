@@ -155,9 +155,16 @@ const toFieldConstraints = (schema: z.ZodType): Array<FieldConstraint> => {
 
 const payloadConstraints = toFieldConstraints(zProductPayload());
 
+export type QueryParam = {
+  name: string;
+  type: string;
+  description: string;
+};
+
 export type ApiRoute = {
   method: 'GET' | 'POST' | 'PUT' | 'DELETE';
   path: string;
+  queryParams?: Array<QueryParam>;
   requestBody?: unknown;
   requestConstraints?: Array<FieldConstraint>;
   response?: unknown;
