@@ -39,6 +39,23 @@ Le compose contient aussi deux bases de données, au choix pour votre API. Elles
 | SQL Server | `localhost:1433` | `sa`         | `FtelMarket#2026` | `Server=localhost,1433;Database=FtelMarket;User Id=sa;Password=FtelMarket#2026;TrustServerCertificate=True` |
 | PostgreSQL | `localhost:5432` | `ftelmarket` | `ftelmarket`      | `Host=localhost;Port=5432;Database=ftelmarket;Username=ftelmarket;Password=ftelmarket`                |
 
+### Serveur mail de test (Mailpit)
+
+[Mailpit](https://mailpit.axllent.org/) est un faux serveur SMTP qui capture tous les mails envoyés par votre API sans jamais les distribuer. Il ne fait pas partie du compose : il se lance à part, en une commande.
+
+```bash
+docker run -d --name ftelmarket-mailpit -p 8025:8025 -p 1025:1025 -e MP_ENABLE_CHAOS=true axllent/mailpit:v1.34.1
+```
+
+| Usage          | Adresse                 |
+| -------------- | ----------------------- |
+| Interface web  | <http://localhost:8025> |
+| Serveur SMTP   | `localhost:1025`        |
+
+Le mode « chaos » est activé : depuis l'interface web (icône d'engrenage en bas à gauche, onglet **Chaos**, puis **Update Chaos**), vous pouvez faire échouer aléatoirement une partie des envois pour observer le comportement de votre API face à un serveur mail défaillant.
+
+Pour l'arrêter : `docker stop ftelmarket-mailpit`, et `docker start ftelmarket-mailpit` pour le relancer.
+
 ### Arrêter
 
 Pour arrêter : `docker compose down`. Pour repartir de zéro (dépendances réinstallées et bases vidées) : `docker compose down -v`.
