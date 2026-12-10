@@ -30,7 +30,7 @@ export const zOutboxMessage = () =>
   z.object({
     id: z.string(),
     type: z.string(),
-    // JSON serialise tel que stocke en base (colonne jsonb) : son format
+    // JSON serialise tel que stocke en base : son format
     // depend du type de message, il n'est donc pas type dans le contrat.
     payload: z.string(),
     status: z.enum(OUTBOX_MESSAGE_STATUSES),
