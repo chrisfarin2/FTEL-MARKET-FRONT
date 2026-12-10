@@ -2,6 +2,8 @@
   "nav": {
     "home": "Accueil",
     "catalog": "Catalogue",
-    "highVolumeCatalog": "Haute volumétrie"
+    "highVolumeCatalog": "Haute volumétrie",
+    "events": "Événements",
+    "sellers": "Vendeurs"
   }
 }

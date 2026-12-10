@@ -8,14 +8,16 @@ import {
 } from '@/components/form';
 
 import { useCategories } from '@/features/category/api';
+import { useSellers } from '@/features/seller/api';
 
-import { MOCK_CATEGORIES } from './api-contract';
+import { MOCK_CATEGORIES, MOCK_SELLERS } from './api-contract';
 import type { ProductPayload } from './schemas';
 
 export const FormProduct = () => {
   const form = useFormContext<ProductPayload>();
   const { t } = useTranslation(['product']);
   const categories = useCategories();
+  const sellers = useSellers();
 
   return (
     <div className="flex flex-col gap-4">
@@ -43,6 +45,22 @@ export const FormProduct = () => {
             value: category.id,
             label: category.name,
           }))}
+        />
+      </FormField>
+
+      <FormField>
+        <FormFieldLabel>{t('product:fields.seller')}</FormFieldLabel>
+        <FormFieldController
+          type="select"
+          control={form.control}
+          name="sellerId"
+          placeholder={t('product:fields.sellerPlaceholder')}
+          items={(sellers.isError ? MOCK_SELLERS : (sellers.data ?? [])).map(
+            (seller) => ({
+              value: seller.id,
+              label: seller.name,
+            })
+          )}
         />
       </FormField>
 

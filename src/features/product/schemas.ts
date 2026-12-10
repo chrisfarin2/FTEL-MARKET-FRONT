@@ -15,6 +15,10 @@ export const zProduct = () =>
     categoryId: z.number(),
     // Denormalise par l'API : la categorie s'affiche sans second appel.
     categoryName: z.string(),
+    // TP 4. Nullables : les produits crees avant l'ajout du vendeur n'en ont
+    // pas, et la suppression d'un vendeur ne supprime pas ses produits.
+    sellerId: z.number().nullable(),
+    sellerName: z.string().nullable(),
     createdAt: z.iso.datetime(),
   });
 
@@ -54,6 +58,11 @@ export const zProductPayload = () =>
     categoryId: z
       .number({ error: 'La catégorie est obligatoire.' })
       .min(1, 'La catégorie est obligatoire.'),
+    // TP 4 : obligatoire a la saisie, car le mail de publication part au
+    // vendeur. Sans lui, l'API n'aurait personne a prevenir.
+    sellerId: z
+      .number({ error: 'Le vendeur est obligatoire.' })
+      .min(1, 'Le vendeur est obligatoire.'),
   });
 
 export type ProductPayload = z.infer<ReturnType<typeof zProductPayload>>;

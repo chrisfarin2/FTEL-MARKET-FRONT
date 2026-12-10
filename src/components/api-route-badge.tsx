@@ -80,6 +80,15 @@ export const ApiRouteBadge = ({
               {errorText ?? t('product:apiContract.noError')}
             </dd>
           </div>
+          {/* Hub SignalR (TP 4) : on documente l'evenement a pousser. */}
+          {route.hubEvent !== undefined && (
+            <div className="flex min-w-0 flex-col gap-1">
+              <dt className="font-medium">
+                {t('product:apiContract.hubEvent')}
+              </dt>
+              <dd className="font-mono text-xs">{route.hubEvent}</dd>
+            </div>
+          )}
           {route.queryParams !== undefined && (
             <div className="flex min-w-0 flex-col gap-1">
               <dt className="font-medium">
@@ -188,7 +197,9 @@ export const ApiRouteBadge = ({
           )}
           <div className="flex min-w-0 flex-col gap-1">
             <dt className="font-medium">
-              {t('product:apiContract.expectedResponse')}
+              {route.hubEvent === undefined
+                ? t('product:apiContract.expectedResponse')
+                : t('product:apiContract.expectedHubPayload')}
             </dt>
             <dd>
               {route.response === undefined ? (

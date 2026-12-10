@@ -1,5 +1,12 @@
 import { linkOptions } from '@tanstack/react-router';
-import { Gamepad2, Gauge, House, type LucideIcon } from 'lucide-react';
+import {
+  Gamepad2,
+  Gauge,
+  House,
+  type LucideIcon,
+  RadioTower,
+  Store,
+} from 'lucide-react';
 
 /**
  * Menu principal. Il s'etoffera au fil des TD : ajouter une entree ici suffit,
@@ -22,6 +29,18 @@ export const MAIN_NAV_LINKS = linkOptions([
     labelTranslationKey: 'layout:nav.highVolumeCatalog',
     icon: Gauge,
     to: '/catalogue',
+  },
+  // TP 4 : gestion des vendeurs, destinataires du mail de publication.
+  {
+    labelTranslationKey: 'layout:nav.sellers',
+    icon: Store,
+    to: '/vendeurs',
+  },
+  // TP 4 : suivi en temps reel des messages de l'outbox.
+  {
+    labelTranslationKey: 'layout:nav.events',
+    icon: RadioTower,
+    to: '/evenements',
   },
 ]);
 

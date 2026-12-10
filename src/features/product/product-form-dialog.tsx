@@ -34,6 +34,8 @@ const emptyValues: ProductPayload = {
   price: 0,
   stock: 0,
   categoryId: 0,
+  // 0 = aucun vendeur choisi : la regle `min(1)` du schema le refuse.
+  sellerId: 0,
 };
 
 export const ProductFormDialog = ({
@@ -53,6 +55,7 @@ export const ProductFormDialog = ({
           price: product.price,
           stock: product.stock,
           categoryId: product.categoryId,
+          sellerId: product.sellerId ?? 0,
         }
       : emptyValues,
   });

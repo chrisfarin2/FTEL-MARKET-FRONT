@@ -1,0 +1,40 @@
+{
+  "title": "Événements",
+  "description": "Messages de l'outbox, mis à jour en temps réel par le serveur.",
+  "mailpitLink": "Ouvrir la boîte Mailpit",
+  "mockNotice": "La route n'existe pas encore : ces messages sont des données d'exemple.",
+  "empty": "Aucun message dans l'outbox pour l'instant. Créez un produit pour en générer un.",
+  "columns": {
+    "createdAt": "Créé le",
+    "type": "Type",
+    "content": "Contenu",
+    "status": "Statut",
+    "attempts": "Tentatives",
+    "lastError": "Dernière erreur",
+    "actions": "Actions"
+  },
+  "statuses": {
+    "Pending": "En attente",
+    "Processing": "En cours",
+    "Processed": "Traité",
+    "Failed": "En échec",
+    "DeadLetter": "Abandonné"
+  },
+  "row": {
+    "recipient": "Pour {{name}} <{{email}}>",
+    "nextAttempt": "Nouvel essai à {{time}}",
+    "noError": "—",
+    "retry": "Rejouer"
+  },
+  "retry": {
+    "success": "Le message a été remis en attente.",
+    "error": "Le message n'a pas pu être rejoué."
+  },
+  "realtime": {
+    "connecting": "Connexion…",
+    "connected": "Temps réel actif",
+    "reconnecting": "Reconnexion…",
+    "disconnected": "Temps réel déconnecté",
+    "disconnectedNotice": "La connexion temps réel a échoué : les changements de statut ne s'afficheront pas. Consultez la console du navigateur pour en connaître la raison. Nouvelle tentative dans quelques secondes."
+  }
+}

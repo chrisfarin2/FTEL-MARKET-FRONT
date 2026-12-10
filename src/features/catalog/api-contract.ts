@@ -1,4 +1,8 @@
-import { type ApiRoute, MOCK_PRODUCTS } from '@/features/product/api-contract';
+import {
+  type ApiRoute,
+  MOCK_PRODUCTS,
+  MOCK_SELLERS,
+} from '@/features/product/api-contract';
 
 import type {
   CatalogMetrics,
@@ -7,12 +11,6 @@ import type {
   CatalogQuery,
   CatalogSortBy,
 } from './schemas';
-
-const MOCK_SELLERS = [
-  { id: 1, name: 'RetroGames SARL' },
-  { id: 2, name: 'Pixel Occasion' },
-  { id: 3, name: 'GameCycle' },
-];
 
 /** Note moyenne, nombre d'avis, quantite vendue. */
 const MOCK_STATS: Array<[number | null, number, number]> = [

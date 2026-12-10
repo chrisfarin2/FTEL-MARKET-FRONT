@@ -1,0 +1,33 @@
+{
+  "list": {
+    "title": "Vendeurs",
+    "createButton": "Ajouter un vendeur",
+    "empty": "Aucun vendeur.",
+    "emailHint": "L'adresse mail des vendeurs n'est pas gérée ici : elle se renseigne directement en base."
+  },
+  "columns": {
+    "name": "Nom",
+    "country": "Pays",
+    "actions": "Actions"
+  },
+  "fields": {
+    "name": "Nom",
+    "country": "Pays"
+  },
+  "create": {
+    "title": "Ajouter un vendeur",
+    "submit": "Ajouter",
+    "success": "Le vendeur a été ajouté.",
+    "error": "L'ajout a échoué."
+  },
+  "update": {
+    "title": "Modifier le vendeur",
+    "submit": "Enregistrer",
+    "success": "Le vendeur a été modifié.",
+    "error": "La modification a échoué."
+  },
+  "actions": {
+    "edit": "Modifier",
+    "cancel": "Annuler"
+  }
+}

@@ -9,13 +9,25 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as VendeursRouteImport } from './routes/vendeurs'
 import { Route as ProduitsRouteImport } from './routes/produits'
+import { Route as EvenementsRouteImport } from './routes/evenements'
 import { Route as CatalogueRouteImport } from './routes/catalogue'
 import { Route as IndexRouteImport } from './routes/index'
 
+const VendeursRoute = VendeursRouteImport.update({
+  id: '/vendeurs',
+  path: '/vendeurs',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ProduitsRoute = ProduitsRouteImport.update({
   id: '/produits',
   path: '/produits',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EvenementsRoute = EvenementsRouteImport.update({
+  id: '/evenements',
+  path: '/evenements',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CatalogueRoute = CatalogueRouteImport.update({
@@ -32,40 +44,68 @@ const IndexRoute = IndexRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/catalogue': typeof CatalogueRoute
+  '/evenements': typeof EvenementsRoute
   '/produits': typeof ProduitsRoute
+  '/vendeurs': typeof VendeursRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/catalogue': typeof CatalogueRoute
+  '/evenements': typeof EvenementsRoute
   '/produits': typeof ProduitsRoute
+  '/vendeurs': typeof VendeursRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/catalogue': typeof CatalogueRoute
+  '/evenements': typeof EvenementsRoute
   '/produits': typeof ProduitsRoute
+  '/vendeurs': typeof VendeursRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/catalogue' | '/produits'
+  fullPaths: '/' | '/catalogue' | '/evenements' | '/produits' | '/vendeurs'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/catalogue' | '/produits'
-  id: '__root__' | '/' | '/catalogue' | '/produits'
+  to: '/' | '/catalogue' | '/evenements' | '/produits' | '/vendeurs'
+  id:
+    | '__root__'
+    | '/'
+    | '/catalogue'
+    | '/evenements'
+    | '/produits'
+    | '/vendeurs'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   CatalogueRoute: typeof CatalogueRoute
+  EvenementsRoute: typeof EvenementsRoute
   ProduitsRoute: typeof ProduitsRoute
+  VendeursRoute: typeof VendeursRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/vendeurs': {
+      id: '/vendeurs'
+      path: '/vendeurs'
+      fullPath: '/vendeurs'
+      preLoaderRoute: typeof VendeursRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/produits': {
       id: '/produits'
       path: '/produits'
       fullPath: '/produits'
       preLoaderRoute: typeof ProduitsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/evenements': {
+      id: '/evenements'
+      path: '/evenements'
+      fullPath: '/evenements'
+      preLoaderRoute: typeof EvenementsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/catalogue': {
@@ -88,7 +128,9 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   CatalogueRoute: CatalogueRoute,
+  EvenementsRoute: EvenementsRoute,
   ProduitsRoute: ProduitsRoute,
+  VendeursRoute: VendeursRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

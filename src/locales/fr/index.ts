@@ -6,7 +6,9 @@ import common from './common.json' with { type: 'json' };
 import components from './components.json' with { type: 'json' };
 import home from './home.json' with { type: 'json' };
 import layout from './layout.json' with { type: 'json' };
+import outbox from './outbox.json' with { type: 'json' };
 import product from './product.json' with { type: 'json' };
+import seller from './seller.json' with { type: 'json' };
 
 export default {
   buildInfo,
@@ -15,5 +17,7 @@ export default {
   components,
   home,
   layout,
+  outbox,
   product,
+  seller,
 } as const;

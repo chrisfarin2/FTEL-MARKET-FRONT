@@ -12,6 +12,8 @@ import { SearchInput } from '@/components/ui/search-input';
 import { Spinner } from '@/components/ui/spinner';
 
 import { useCategories } from '@/features/category/api';
+import { useSellers } from '@/features/seller/api';
+import { SELLER_API_ROUTES } from '@/features/seller/api-contract';
 import {
   PageLayout,
   PageLayoutContent,
@@ -47,6 +49,7 @@ export const PageProducts = () => {
   const products = useProducts({ page, pageSize: PAGE_SIZE });
   const deleteProduct = useDeleteProduct();
   const categories = useCategories();
+  const sellers = useSellers();
   const lastCreate = useLastMutation('create');
   const lastUpdate = useLastMutation('update');
   const lastDelete = useLastMutation('delete');
@@ -121,6 +124,11 @@ export const PageProducts = () => {
               error={categories.error}
             />
             <ApiRouteBadge
+              route={SELLER_API_ROUTES.listSellers}
+              isValidated={sellers.isSuccess}
+              error={sellers.error}
+            />
+            <ApiRouteBadge
               route={API_ROUTES.createProduct}
               isValidated={lastCreate?.status === 'success'}
               error={lastCreate?.error}
@@ -170,6 +178,9 @@ export const PageProducts = () => {
                       <th className="py-2 pr-4 font-medium">
                         {t('product:columns.category')}
                       </th>
+                      <th className="py-2 pr-4 font-medium">
+                        {t('product:columns.seller')}
+                      </th>
                       <th className="py-2 pr-4 text-right font-medium">
                         {t('product:columns.price')}
                       </th>
@@ -199,6 +210,9 @@ export const PageProducts = () => {
                           <Badge variant="secondary">
                             {product.categoryName}
                           </Badge>
+                        </td>
+                        <td className="py-3 pr-4 text-muted-foreground">
+                          {product.sellerName ?? t('product:list.noSeller')}
                         </td>
                         <td className="py-3 pr-4 text-right tabular-nums">
                           {formatPrice(product.price)}

@@ -1,5 +1,7 @@
 import { z } from 'zod';
 
+import type { Seller } from '@/features/seller/schemas';
+
 import {
   type Category,
   type Product,
@@ -14,12 +16,25 @@ export const MOCK_CATEGORIES: Array<Category> = [
   { id: 4, name: 'PC' },
 ];
 
+/** Partages avec le catalogue haute volumetrie, qui filtre aussi par vendeur. */
+export const MOCK_SELLERS: Array<Seller> = [
+  { id: 1, name: 'RetroGames SARL', country: 'France' },
+  { id: 2, name: 'Pixel Occasion', country: 'Belgique' },
+  { id: 3, name: 'GameCycle', country: 'France' },
+];
+
 const categoryName = (categoryId: number) =>
   MOCK_CATEGORIES.find((category) => category.id === categoryId)?.name ?? '';
 
-const mockProduct = (product: Omit<Product, 'categoryName'>): Product => ({
+const sellerName = (sellerId: number | null) =>
+  MOCK_SELLERS.find((seller) => seller.id === sellerId)?.name ?? null;
+
+const mockProduct = (
+  product: Omit<Product, 'categoryName' | 'sellerName'>
+): Product => ({
   ...product,
   categoryName: categoryName(product.categoryId),
+  sellerName: sellerName(product.sellerId),
 });
 
 export const MOCK_PRODUCTS: Array<Product> = [
@@ -30,6 +45,7 @@ export const MOCK_PRODUCTS: Array<Product> = [
     price: 19.9,
     stock: 3,
     categoryId: 1,
+    sellerId: 1,
     createdAt: '2026-09-02T09:15:00Z',
   }),
   mockProduct({
@@ -39,6 +55,7 @@ export const MOCK_PRODUCTS: Array<Product> = [
     price: 29.9,
     stock: 1,
     categoryId: 1,
+    sellerId: 2,
     createdAt: '2026-09-05T14:30:00Z',
   }),
   mockProduct({
@@ -48,6 +65,7 @@ export const MOCK_PRODUCTS: Array<Product> = [
     price: 39.9,
     stock: 2,
     categoryId: 2,
+    sellerId: 3,
     createdAt: '2026-09-08T10:00:00Z',
   }),
   mockProduct({
@@ -57,6 +75,7 @@ export const MOCK_PRODUCTS: Array<Product> = [
     price: 34.9,
     stock: 5,
     categoryId: 2,
+    sellerId: 1,
     createdAt: '2026-09-10T16:45:00Z',
   }),
   mockProduct({
@@ -66,6 +85,7 @@ export const MOCK_PRODUCTS: Array<Product> = [
     price: 14.9,
     stock: 4,
     categoryId: 3,
+    sellerId: 2,
     createdAt: '2026-09-12T11:20:00Z',
   }),
   mockProduct({
@@ -75,6 +95,7 @@ export const MOCK_PRODUCTS: Array<Product> = [
     price: 24.9,
     stock: 0,
     categoryId: 3,
+    sellerId: 3,
     createdAt: '2026-09-15T08:05:00Z',
   }),
   mockProduct({
@@ -84,6 +105,7 @@ export const MOCK_PRODUCTS: Array<Product> = [
     price: 44.9,
     stock: 1,
     categoryId: 4,
+    sellerId: 1,
     createdAt: '2026-09-18T17:40:00Z',
   }),
   mockProduct({
@@ -93,6 +115,7 @@ export const MOCK_PRODUCTS: Array<Product> = [
     price: 9.9,
     stock: 6,
     categoryId: 4,
+    sellerId: 2,
     createdAt: '2026-09-21T13:10:00Z',
   }),
 ];
@@ -105,6 +128,7 @@ const examplePayload: ProductPayload = {
   price: exampleProduct.price,
   stock: exampleProduct.stock,
   categoryId: exampleProduct.categoryId,
+  sellerId: exampleProduct.sellerId ?? MOCK_SELLERS[0]?.id ?? 1,
 };
 
 type JsonSchemaField = {
@@ -127,7 +151,10 @@ export type FieldConstraint = {
   maximum?: number;
 };
 
-const toFieldConstraints = (schema: z.ZodType): Array<FieldConstraint> => {
+/** Exporte : le contrat des vendeurs decrit ses contraintes de la meme facon. */
+export const toFieldConstraints = (
+  schema: z.ZodType
+): Array<FieldConstraint> => {
   const { properties = {}, required = [] } = z.toJSONSchema(schema, {
     io: 'input',
   }) as {
@@ -162,8 +189,12 @@ export type QueryParam = {
 };
 
 export type ApiRoute = {
-  method: 'GET' | 'POST' | 'PUT' | 'DELETE';
+  // 'HUB' (TP 4) designe un hub SignalR : pas une methode HTTP, mais le badge
+  // reste le meilleur endroit pour documenter ce que l'API doit exposer.
+  method: 'GET' | 'POST' | 'PUT' | 'DELETE' | 'HUB';
   path: string;
+  /** Pour un hub : nom de l'evenement que le serveur pousse au client. */
+  hubEvent?: string;
   queryParams?: Array<QueryParam>;
   requestBody?: unknown;
   requestConstraints?: Array<FieldConstraint>;
